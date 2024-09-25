@@ -23,7 +23,10 @@ These two commands should be enough to finish this guide.
     - Then download Docker desktop from [this webpage](https://www.docker.com/products/docker-desktop/) and install it.
 4. Clone Project next to you machine.
     - Open a terminal and find a suitable place on your machine.
-    - Type the command `git clone git@github.com:vevcom/projectNext.git`
+    - Type the command:
+```bash
+git clone git@github.com:vevcom/projectNext.git
+```
 
 ## Setup a development environment
 The project runs with Node.js 20. It's recommended that you develop inside our development container rather than installing Node.js directly. If you want to install Node.js, you can do so [here](https://nodejs.org/). If you installed Node.js directly, you can skip the next section about development containers.
@@ -44,18 +47,21 @@ A development container is a VSCode feature that lets everybody on the team deve
 5. The first time you run the container, it has to download and build the environment. It's recommended that you open the logs to see the progress since this will take several minutes.
 6. If you are missing some features or programs from your host machine, please refer to [this guide](https://code.visualstudio.com/docs/devcontainers/containers#_personalizing-with-dotfile-repositories) about dotfiles in development containers. If you aren't familiar with dotfiles skip this step.
 
-### Install dependencies
+### Last steps
 Next we need to install the last dependencies and generate some code.
 
-Install the dependencies by running the following command inside the git repo (If you are inside the development container and haven't changed directory, you are at the right place.)
+1. Install the dependencies by running the following command inside the git repo (If you are inside the development container and haven't changed directory, you are at the right place.)
 ```bash
 npm install
 ```
 
-Then setup prisma files by running
+2. Then setup prisma files by running
 ```bash
 npx prisma generate
 ```
+
+3. The last step is to copy the file `default.env` to `.env`. The `.env` file contains information on the current environment.
+
 Congratulations, you are now ready to start Project next in development!
 
 ## Development
