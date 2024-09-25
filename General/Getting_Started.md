@@ -60,7 +60,8 @@ npm install
 npx prisma generate
 ```
 
-3. The last step is to copy the file `default.env` to `.env`. The `.env` file contains information on the current environment.
+3. Afterwards copy the file `default.env` to `.env`. The `.env` file contains information on the current environment.
+4. At last copy the file `next-env.default.d.ts` to `next-env.d.ts`.
 
 Congratulations, you are now ready to start Project next in development!
 
