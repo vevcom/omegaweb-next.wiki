@@ -13,7 +13,7 @@ As stated in [Getting Started](/Getting_Started.md) envs and the next-env.d.ts f
 2. There is a variable with sensitive information.
 
 you should probably considering making it an env. variable.
-. You can find which environment variables are needed to run the project in default.env and next-env.default.d.ts
+. You can find which environment variables are needed to run the project in .env.default and next-env.default.d.ts
 
 ## Best practices
 We use conventional commits, read about this [here](https://www.conventionalcommits.org/en/v1.0.0/), this gives commit messages a good structure and makes it easier to keep track of our history. The verbs: *chore, feat, refactor, fix* should also be used on branch names but with a / instead of a : used for commits.

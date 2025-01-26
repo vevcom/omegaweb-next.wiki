@@ -5,7 +5,7 @@ This project is both developed in and deployed in docker. It provides a standard
 We use docker compose to start all services in a predictable manner. We have two (three - TESTING NOT IMPLEMENTED). docker-compose files that defines how all containers start and their relations to each other (see: docker-compose(.dev)(.test).yml)
 
 ## Environment variables
-We have a .env (and default.env) file that defines important parameters unique to the environment. These will have different values between your local environment and the production environment. The env-values needed for each service is passed to it using the environment attribute. 
+We have a .env (and .env.default) file that defines important parameters unique to the environment. These will have different values between your local environment and the production environment. The env-values needed for each service is passed to it using the environment attribute. 
 ### example:
 ```yml
 projectnext:
