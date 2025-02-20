@@ -100,6 +100,14 @@ PARAMETERS:
 
 This method will connect a studentCard to a user that has clicked on a button at the webpage.
 
+## Read user with balance
+- URL: `/api/users/getWithBalance/[studentCard]`
+- METHOD: `GET`
+- PERMISSION: `USERS_READ`
+- RETURN: Object with remaining balance and a user object.
+
+PARAMETERS: Just the one in the URL.
+
 # Examples
 
 Create a purchase
