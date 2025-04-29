@@ -1,18 +1,21 @@
 # Migrations from veven - DobbelOmega
-Our system for migrating data from veven is called DobbelOmega and is located in prismaservice. Env-variables and a configfile migrationLimits control how migrotions are done.
+Our system for migrating data from veven is called DobbelOmega and is located in the seeder. Env-variables and a configfile migrationLimits control how migrations are done.
 
 ## Prisma
+To run the migrations use the following command. Please note that the command will be run the the `MIGRATE_FROM_VEVEN` set to `true`.
+```bash
+npm run dobbelOmega:run
+```
+
 We use a seperate prisma client to interact with the veven database its schema is in schema.veven.prisma and the schema can be pulled using 
 ```bash
-npm run dobbelOmega-pull
+npm run dobbelOmega:pull
 ```
 This should however not be too neccesary as the veven schema probably will never change. However if prismaservice is configured to run migrations (see how to config prismaservice for migrations further down) it will pull from veven just in case. To generate the client run:
 ```bash
-npm run dobbelOmega-generate
+npm run dobbelOmega:generate
 ```
-The veven prisma-client libary is generated to prismaservice/generated/veven right besides the generated prisma-client for PN.
-
-WARNING: To run these commands you should symlink .env to /prisma directory since schema(.veven).prisma reads envs from the directory the command is run from. Do not worry this symlink is gitignored.
+The veven prisma-client libary is generated to `generated/veven`.
 
 ## Structure
 The main entrypoint for dobbeOmega is the  function dobbelOmega. It calls many other functions responsible for migrating one part of the schema (usually one table). Each take in both veven Prisma Client and Pn Prisma Client. The functions also often take in the limit object and idMaps (see further down).
@@ -38,7 +41,7 @@ WARNING: null means, by convention, no limit.
 Further we have 4 envs to configure DobbelOmega
 1. VEVEN_DB_URI - the uri (with user and password) where one can contact veven
 2. VEVEN_STORE_URL - where one can contact the /store e.g. "https://omega.ntnu.no/store"
-3. MIGRATE_FROM_VEVEN - should migrations be run. If it is true prismaservice will get drunk on DobbelOmega
+3. MIGRATE_FROM_VEVEN - should migrations be run. If it is true the seeder will run the migrations
 4. MIGRATION_WITH_LIMITS - If this is false the getLimits function will create a object with all props being null, i.e. NO LIMITS.
 
 ## Logging of the migration
