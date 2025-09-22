@@ -1,4 +1,4 @@
-# Migrations from veven - DobbelOmega
+# Migrations from Gamleveven - DobbelOmega
 Our system for migrating data from veven is called DobbelOmega and is located in the seeder. Env-variables and a configfile migrationLimits control how migrations are done.
 
 ## Prisma
