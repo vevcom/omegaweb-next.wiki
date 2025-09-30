@@ -100,5 +100,7 @@ After 5. you should have knowledge to be able to start writing code.
 
 6. Read about how we use server actions [here](./Server_Actions.md)
 
+7. Find an [issue](https://github.com/vevcom/projectNext/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22) labeled `good first issue` and start solving that issue.
+
 
 
