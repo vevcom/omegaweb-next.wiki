@@ -12,7 +12,8 @@ Types should be `PascalCase`. Preferrably with descriptive name like `Props`, `U
 |-------------|------------|
 | `.ts` | Is the file meant to export one thing then `PascalCase`, otherwise `camelCase`. Unless its one of the predefined Next.js files. |
 | `.tsx` | Always `PascalCase`. |
-| `.prisma` | Always `camelCase` | 
+| `.prisma` | Always `camelCase`. |
+| `.scss` | Should follow the conventions of the `.tsx` file it is related to. If its not related to any it it should follow `camelCase`. |
 
 ## Folder Names
 
