@@ -35,7 +35,7 @@ const sayHello = defineOperation({
 ```
 
 Another example of a more advanced operation:
-```
+```ts
 /**
  * Operation which updates a hypothetical cake rating model.
  */
