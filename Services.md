@@ -17,7 +17,7 @@ To define a service operation the function `defineOperation` is used. (Wow!)
 | `opensTransaction` | No | A boolean value specifying whether or not the provided `prisma` instance to the implementation can open transaction. |
 | `operation` | Yes | The actual business logic of the operation. It is a function, which may be async, which is proivded a single object as its argument. This always contains the following properties: `prisma`, `session` and `bypassAuth`. And, depending on whether `paramsSchema` or `dataSchema` are defined: `params` and `data`. | 
 
-Example of how a service may be defined:
+Example of how a simple service may be defined:
 ```ts
 const sayHello = defineOperation({
   // No requirements for authorization, anyone can call it.
@@ -34,11 +34,16 @@ const sayHello = defineOperation({
 })
 ```
 
+Another example of a more advanced operation:
+```
+
+```
+
 ## Calling Service Operations
 A service operation is simply just a function that is called with an object as its sole parameter.
 
 For example, the `sayHello` operation from above may be called like this:
-```
+```ts
 const greeting = await sayHello({ 
   data: {
     name: "Harambe",
@@ -47,3 +52,58 @@ const greeting = await sayHello({
 
 // `greeting` will be 'Hello, Harambe!' 
 ``` 
+
+# Conventions
+To keep the project sane we try to follow a few conventions as to how services should be structured.
+
+## Folder Structure
+Each service should have its own folder in the `src/services` folder. The name should preferably be a plural noun representing service's domain. For example `users`, `committees`, `articles`. Nesting of services is allowed so long as there is a clear link between them. For example `lockers` and `lockerReservations`.
+
+Within a folder the following files are standardized:
+```
+src/services/[name]/
+├── actions.ts // Where operations are converted to actions.
+├── auth.ts // Contains all the `Auther` object used by this service.
+├── constants.ts // Contains both configuration constants/object and prisma helpers (includers, selectors) used by this service.
+├── operations.ts // The operations this service provides.
+├── schemas.ts // Zod schemas relevant to this service.
+└── types.ts // Exported types relevant to this service.
+```
+All these files are not required to be present, only the ones that are relevant for the service. Other files than the ones mentioned above are of course allowed. Just remember to give them descriptive names!
+
+## File Exports
+For services (or in general really) do not use `export default`, always use named exports in stead.
+
+For `operations.ts` it is expected that all operations are exported on a single object like so:
+```ts
+export const [name]Operations = {
+  create: defineOperation({ ... }),
+  read: defineOperation({ ... }),
+  update: defineOperation({ ... }),
+  delete: defineOperation({ ... }),
+  // and so forth...
+}
+```
+Nothing else should be exported from this file.
+
+For `auth.ts` and `schemas.ts` it is expected that one auther/schema is exported per operation. The auther/schema should have the same name as the operation it is being used in. 
+So `auth.ts` may look something like this:
+```ts
+export const [name]Auth = {
+  create: Require...,
+  read: Require...,
+  update: Require...,
+  delete: Require...,
+  // and so forth...
+}
+```
+And `schemas.ts` may look something like this: 
+```ts
+const [name]Schema = z.object({ ... })
+
+export const [name]Schemas = {
+  create: [name]Schema.pick({ ... }),
+  update: [name]Schema.,
+  // and so forth...
+}
+```
