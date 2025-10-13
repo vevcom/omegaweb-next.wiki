@@ -36,7 +36,34 @@ const sayHello = defineOperation({
 
 Another example of a more advanced operation:
 ```
-
+/**
+ * Operation which updates a hypothetical cake rating model.
+ */
+const createCakeRating = defineOperation({
+  // Only users with the 'CAKE_RATER' permission may create cake ratings.
+  authorizer: () => RequirePermission.staticfields({ permission: 'CAKE_RATER' }).dynamicfields({}),
+  paramsSchema: z.object({
+    // The ID of the cake to create a rating for.
+    cakeId: z.string(),
+  }),
+  dataSchema: z.object({
+    // Cake scores may be a number between -10 and 10.
+    score: z.number().min(-10).max(10),
+    // Optional comment to complement the score.
+    comment: z.string().optional(),
+  }),
+  operation: async ({ prisma, params, data, session }) => {
+    return await prisma.cakeRating.create({
+      data: {
+        cakeId: params.cakeId,
+        score: data.score,
+        comment: data.comment,
+        // Optionally, tie the score to a user.
+        userId: session.user?.id,
+      },
+    })
+  }
+})
 ```
 
 ## Calling Service Operations
