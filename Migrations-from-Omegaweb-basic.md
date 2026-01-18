@@ -1,4 +1,4 @@
-# Migrations from omegaweb basic - DobbelOmega
+# Migrations from Omegaweb basic - DobbelOmega
 Our system for migrating data from ow basic is called DobbelOmega and is located in prismaservice. Env-variables and a configfile migrationLimits control how migrotions are done.
 
 ## Prisma
