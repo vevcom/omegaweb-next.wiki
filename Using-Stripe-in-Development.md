@@ -17,7 +17,7 @@ This means that Stripe's servers have to make a request
 2. Get API keys for stripe. Either from Stripe dashboard directly or from a gnome.
 3. Make sure API keys are present in `.env` file.
 
-> !warning
+> [CRITICAL]
 > Never use the production keys during development!
 > They should only ever be present at one place: the production server.
 
