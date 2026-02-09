@@ -13,8 +13,16 @@ This means that Stripe's servers have to make a request
 
 # Setup
 
-TODO
+1. Download Stripe CLI using your favorite method.
+2. Get API keys for stripe. Either from Stripe dashboard directly or from a gnome.
+3. Make sure API keys are present in `.env` file.
+
+> !warning
+> Never use the production keys during development!
+> They should only ever be present at one place: the production server.
 
 # Usage
 
-TODO
+1. Run the following command: `stripe-cli ...`
+2. Voliá!
+
