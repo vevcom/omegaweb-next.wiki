@@ -8,11 +8,13 @@ To Authorize requests add the key to the `Authorization` header in the request, 
 Authorization: id=1&key=deve74a7dc1d7479db2ddc42c7df79575b6912cfcc9b4aec8cfaafa7832a8
 ```
 
+All endpoints are versioned under `/api/v1/`.
+
 Here is a full example in python:
 ```python
 import requests
 
-READ_SHOPS_URL = "http://localhost/api/shop/getAll"
+READ_SHOPS_URL = "http://localhost/api/v1/shops"
 API_KEY = "id=1&key=deve74a7dc1d7479db2ddc42c7df79575b6912cfcc9b4aec8cfaafa7832a8"
 
 headers = {
@@ -45,28 +47,30 @@ Sometimes the object can contain other fields with useful information about what
 # Endpoints
 
 ## Get all shops
-- URL: `/api/shop/getAll`
+- URL: `/api/v1/shops`
 - METHOD: `GET`
 - PERMISSION: `SHOP_READ`
 - RETURN: Array of all shops
 
 ## Get product by barcode
-- URL: `/api/shop/product/barcode`
-- METHOD: `POST`
+- URL: `/api/v1/products`
+- METHOD: `GET`
 - PERMISSION: `PRODUCT_READ`
 - RETURN: Product with price
 
-PARAMETES:
+QUERY PARAMETERS:
 ```typescript
 {
     shopId: number,
     barcode: string,
 }
 ```
-This method returns a product with price by its barcode
+e.g. `/api/v1/products?shopId=1&barcode=123456789`
+
+This method returns a product with price by its barcode.
 
 ## Create purchase
-- URL: `/api/shop/purchase/createByStudentCard`
+- URL: `/api/v1/purchases`
 - METHOD: `POST`
 - PERMISSION: `PURCHASE_CREATE_ONBEHALF`
 - RETURN: Remaining balance with a user object
@@ -85,28 +89,41 @@ PARAMETERS:
 
 The method will transfer money from the user to the shop account. In the parameter there can be no duplicate entries of a product. If there are duplicated the quantity mush be changed.
 
-## Connect StudentCard
-- URL: `/api/users/connectStudentCard`
+## Create user
+- URL: `/api/v1/users`
 - METHOD: `POST`
-- PERMISSION: `USERS_CONNECT_STUDENT_CARD`
-- RETURN: User
+- PERMISSION: `USERS_CREATE`
+- RETURN: The created user
 
-PARAMETERS:
+## Read user profile
+- URL: `/api/v1/users/[username]`
+- METHOD: `GET`
+- PERMISSION: `USERS_READ` (or the requesting user's own username)
+- RETURN: The user's profile
+
+PARAMETERS: Just the `username` in the URL.
+
+## Update user
+- URL: `/api/v1/users/[username]`
+- METHOD: `PATCH`
+- PERMISSION: `USERS_UPDATE`
+- RETURN: The updated user
+
+## Read user with balance
+- URL: `/api/v1/users`
+- METHOD: `GET`
+- PERMISSION: `USERS_READ`
+- RETURN: Object with remaining balance and a user object.
+
+QUERY PARAMETERS:
 ```typescript
 {
     studentCard: string
 }
 ```
+e.g. `/api/v1/users?studentCard=harambeCard`
 
-This method will connect a studentCard to a user that has clicked on a button at the webpage.
-
-## Read user with balance
-- URL: `/api/users/getWithBalance/[studentCard]`
-- METHOD: `GET`
-- PERMISSION: `USERS_READ`
-- RETURN: Object with remaining balance and a user object.
-
-PARAMETERS: Just the one in the URL.
+> Note: connecting a student card to a user (`connectStudentCard`) is only available as a Server Action from the website itself, not as an API endpoint.
 
 # Examples
 
@@ -115,7 +132,7 @@ Create a purchase
 ```python
 import requests
 
-PURCHASE_URL = "http://localhost/api/shop/purchase/createByStudentCard"
+PURCHASE_URL = "http://localhost/api/v1/purchases"
 API_KEY = "id=1&key=deve74a7dc1d7479db2ddc42c7df79575b6912cfcc9b4aec8cfaafa7832a8"
 
 data = {
