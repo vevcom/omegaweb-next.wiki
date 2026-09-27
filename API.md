@@ -49,13 +49,13 @@ Sometimes the object can contain other fields with useful information about what
 ## Get all shops
 - URL: `/api/v1/shops`
 - METHOD: `GET`
-- PERMISSION: `SHOP_READ`
+- PERMISSION: `SHOP_USE`
 - RETURN: Array of all shops
 
 ## Get product by barcode
 - URL: `/api/v1/products`
 - METHOD: `GET`
-- PERMISSION: `PRODUCT_READ`
+- PERMISSION: `PRODUCT_USE`
 - RETURN: Product with price
 
 QUERY PARAMETERS:
@@ -72,7 +72,7 @@ This method returns a product with price by its barcode.
 ## Create purchase
 - URL: `/api/v1/purchases`
 - METHOD: `POST`
-- PERMISSION: `PURCHASE_CREATE_ONBEHALF`
+- PERMISSION: `PURCHASE_ADMIN`
 - RETURN: Remaining balance with a user object
 
 PARAMETERS:
@@ -92,13 +92,13 @@ The method will transfer money from the user to the shop account. In the paramet
 ## Create user
 - URL: `/api/v1/users`
 - METHOD: `POST`
-- PERMISSION: `USERS_CREATE`
+- PERMISSION: `USERS_ADMIN`
 - RETURN: The created user
 
 ## Read user profile
 - URL: `/api/v1/users/[username]`
 - METHOD: `GET`
-- PERMISSION: `USERS_READ` (or the requesting user's own username)
+- PERMISSION: `USERS_USE` (or the requesting user's own username)
 - RETURN: The user's profile
 
 PARAMETERS: Just the `username` in the URL.
@@ -106,13 +106,13 @@ PARAMETERS: Just the `username` in the URL.
 ## Update user
 - URL: `/api/v1/users/[username]`
 - METHOD: `PATCH`
-- PERMISSION: `USERS_UPDATE`
+- PERMISSION: `USERS_ADMIN`
 - RETURN: The updated user
 
 ## Read user with balance
 - URL: `/api/v1/users`
 - METHOD: `GET`
-- PERMISSION: `USERS_READ`
+- PERMISSION: `USERS_USE`
 - RETURN: Object with remaining balance and a user object.
 
 QUERY PARAMETERS:
