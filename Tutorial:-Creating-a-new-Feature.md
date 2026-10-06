@@ -31,7 +31,8 @@ model User {
 
 ```ts
 import { defineOperation } from "@/services/serviceOperation";
-import { RequireNothing } from "@/auth/auther/RequireNothing";
+import { catRatingAuth } from "./auth";
+import { z } from "zod";
 import { catRatingSchemas } from "./schemas";
 
 export const catRatingOperations = {
@@ -39,13 +40,16 @@ export const catRatingOperations = {
      * Create a new cat rating. 
      */
     create: defineOperation({
-        authorizer: () => RequireNothing.staticFields({}).dynamicFields({}),
+        paramsSchema: z.object({ userId: z.number() }),
+        // Users may only create ratings in their own name.
+        authorizer: ({ params }) => catRatingAuth.create.data({ userId: params.userId }),
         dataSchema: catRatingSchemas.create,
-        operation: async ({ prisma, data }) => {
+        operation: async ({ prisma, params, data }) => {
             return await prisma.catRating.create({
                 data: {
                     catName: data.catName,
                     score: data.score,
+                    userId: params.userId,
                 },
             })
 
@@ -63,6 +67,15 @@ export const catRatingOperations = {
     // Creating the remaining read, update and delete operations
     // are left as an exercise for the reader. :)
 }
+```
+
+```ts
+import { Require } from "@/auth/authorizer/Require"
+
+export const catRatingAuth = {
+    // A logged-in user may rate cats in their own name.
+    create: Require.userId(),
+} as const
 ```
 
 ```ts
