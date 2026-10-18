@@ -4,6 +4,7 @@ Some highlights include:
 - Avoid using `any` whenever possible.
 - Avoid using `as` whenever possible. Prefer explicitly typing with `:`.
 - Do not use default exports.
+- Type callbacks whose result is only awaited as `Awaitable<T>` (from `@/lib/awaitable`), so callers don't need `async` or `Promise.resolve(...)` when there is nothing to wait for.
 
 # Eslint
 The project has eslint configured. Eslint is a so called linter. That is a program which looks over the code and enforces a certain style. For example line length, use of semi colons and much more.

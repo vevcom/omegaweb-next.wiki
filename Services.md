@@ -98,7 +98,7 @@ const update = defineOperation({
     const rating = await prisma.cakeRating.findUniqueOrThrow({ where: { id: params.id }, select: { userId: true } })
     return cakeRatingAuth.update.data({ userId: rating.userId })
   },
-  operation: async ({ prisma, params, data }) => prisma.cakeRating.update({ where: { id: params.id }, data }),
+  operation: ({ prisma, params, data }) => prisma.cakeRating.update({ where: { id: params.id }, data }),
 })
 ```
 
